@@ -61,3 +61,39 @@ public class SSLTestTemplateBuilder {
         HttpsURLConnection.setDefaultHostnameVerifier(allHostsValid);
     }
 }
+
+
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.conn.ssl.NoopHostnameVerifier;
+import org.apache.http.conn.ssl.TrustAllStrategy;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.ssl.SSLContextBuilder;
+
+public class SSLTestTemplateBuilder {
+
+    public static void main(String[] args) {
+        try {
+            // Create HttpClient with SSL verification disabled
+            HttpClient httpClient = HttpClients.custom()
+                    .setSSLContext(SSLContextBuilder.create().loadTrustMaterial(new TrustAllStrategy()).build())
+                    .setSSLHostnameVerifier(NoopHostnameVerifier.INSTANCE)
+                    .build();
+
+            // Your HTTPS request code here
+            HttpGet request = new HttpGet("https://your-url-here");
+            HttpResponse response = httpClient.execute(request);
+
+            // Print the response
+            System.out.println("Response status code: " + response.getStatusLine().getStatusCode());
+
+            // If you want to read the response content
+            // String responseBody = EntityUtils.toString(response.getEntity());
+            // System.out.println("Response body: " + responseBody);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
